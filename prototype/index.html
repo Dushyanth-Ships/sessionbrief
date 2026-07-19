@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SessionBrief</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --teal: #2D6A6A;
+  --teal-dark: #235252;
+  --teal-light: #e8f2f2;
+  --teal-mid: #4a8f8f;
+  --slate: #3a4a4a;
+  --text: #1a2a2a;
+  --text-secondary: #5a6a6a;
+  --text-muted: #7a8a8a;
+  --bg: #f5f7f7;
+  --card: #ffffff;
+  --border: #dde8e8;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+  --flag-color: #c85a2a;
+  --flag-bg: #fdf3ee;
+  --alarm-color: #b45309;
+  --alarm-bg: #fffbeb;
+  --alarm-border: #fde68a;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --radius-lg: 16px;
+}
+
+html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color: var(--text); font-size: 15px; line-height: 1.5; }
+
+/* ===== LANDING PAGE ===== */
+#page-landing { display: block; min-height: 100vh; background: #f8fafa; }
+#page-signin { display: none; min-height: 100vh; background: #f0f5f5; align-items: center; justify-content: center; padding: 24px; }
+#app { display: none; background: #c8d8d8; min-height: 100vh; }
+
+.land-nav {
+  background: var(--teal);
+  padding: 0 32px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.land-logo { color: #fff; font-size: 20px; font-weight: 700; letter-spacing: -0.03em; }
+.land-logo span { opacity: 0.65; font-weight: 400; }
+.land-nav-btn { background: rgba(255,255,255,0.15); color: #fff; border: 1.5px solid rgba(255,255,255,0.3); border-radius: 20px; padding: 7px 20px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.land-nav-btn:hover { background: rgba(255,255,255,0.25); }
+
+.land-hero {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 80px 32px 60px;
+  text-align: center;
+}
+.land-eyebrow {
+  display: inline-block;
+  background: var(--teal-light);
+  color: var(--teal-dark);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 20px;
+  margin-bottom: 24px;
+}
+.land-h1 { font-size: clamp(32px, 6vw, 52px); font-weight: 800; color: var(--teal-dark); letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 20px; }
+.land-h1 em { font-style: normal; color: var(--teal); }
+.land-sub { font-size: 18px; color: var(--text-secondary); line-height: 1.6; max-width: 520px; margin: 0 auto 36px; }
+.land-ctas { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.btn-primary { background: var(--teal); color: #fff; border: none; border-radius: 8px; padding: 14px 32px; font-size: 16px; font-weight: 700; cursor: pointer; }
+.btn-primary:hover { background: var(--teal-dark); }
+.btn-ghost { background: transparent; color: var(--teal); border: 2px solid var(--teal); border-radius: 8px; padding: 14px 32px; font-size: 16px; font-weight: 700; cursor: pointer; }
+.btn-ghost:hover { background: var(--teal-light); }
+
+.land-features { background: #fff; padding: 64px 32px; }
+.land-features-inner { max-width: 960px; margin: 0 auto; }
+.land-features-title { text-align: center; font-size: 28px; font-weight: 700; color: var(--teal-dark); margin-bottom: 40px; }
+.features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; }
+.feature-card { background: #f8fafa; border-radius: var(--radius); padding: 24px; border: 1.5px solid var(--border); }
+.feature-icon { font-size: 28px; margin-bottom: 12px; }
+.feature-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+.feature-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.55; }
+
+.land-trust { background: var(--teal-light); text-align: center; padding: 32px; font-size: 14px; color: var(--teal-dark); font-weight: 500; }
+
+.land-footer { background: var(--teal-dark); color: rgba(255,255,255,0.6); text-align: center; padding: 24px; font-size: 13px; }
+.land-footer a { color: rgba(255,255,255,0.8); text-decoration: none; }
+
+/* ===== SIGN IN PAGE ===== */
+.signin-card {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 40px 36px;
+  width: 100%;
+  max-width: 400px;
+}
+.signin-logo { font-size: 22px; font-weight: 700; color: var(--teal-dark); letter-spacing: -0.03em; margin-bottom: 6px; }
+.signin-logo span { opacity: 0.6; font-weight: 400; }
+.signin-tagline { font-size: 13px; color: var(--text-muted); margin-bottom: 28px; }
+.signin-h2 { font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 24px; }
+.signin-form { display: flex; flex-direction: column; gap: 16px; }
+.form-group { display: flex; flex-direction: column; gap: 5px; }
+.form-label { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-secondary); }
+.form-input { background: var(--bg); border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: 11px 13px; font-size: 15px; color: var(--text); font-family: inherit; width: 100%; outline: none; }
+.form-input:focus { border-color: var(--teal-mid); background: #fff; }
+.signin-btn { background: var(--teal); color: #fff; border: none; border-radius: var(--radius-sm); padding: 13px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 4px; }
+.signin-btn:hover { background: var(--teal-dark); }
+.signin-link { text-align: center; font-size: 13px; color: var(--text-muted); margin-top: 16px; }
+.signin-link a { color: var(--teal); text-decoration: none; font-weight: 600; cursor: pointer; }
+.signin-demo { background: var(--teal-light); border-radius: var(--radius-sm); padding: 10px 12px; font-size: 12px; color: var(--teal-dark); text-align: center; margin-top: 8px; line-height: 1.5; }
+
+/* ===== PHONE SHELL ===== */
+#phone-wrap { max-width: 430px; min-height: 100vh; margin: 0 auto; background: var(--bg); position: relative; overflow-x: hidden; box-shadow: 0 0 40px rgba(0,0,0,0.18); }
+@media (min-width: 431px) { #phone-wrap { border-left: 1px solid #b0c4c4; border-right: 1px solid #b0c4c4; } }
+
+.screen { display: none; min-height: 100vh; flex-direction: column; }
+.screen.active { display: flex; }
+
+/* ===== TOPBAR ===== */
+.topbar { background: var(--teal); color: #fff; padding: 14px 18px; display: flex; align-items: center; gap: 10px; position: sticky; top: 0; z-index: 20; flex-shrink: 0; }
+.topbar-back { background: none; border: none; color: rgba(255,255,255,0.85); font-size: 24px; cursor: pointer; padding: 0 4px 0 0; line-height: 1; flex-shrink: 0; }
+.topbar-back:hover { color: #fff; }
+.topbar-title { font-size: 16px; font-weight: 600; flex: 1; letter-spacing: -0.01em; }
+.topbar-subtitle { font-size: 11px; opacity: 0.72; font-weight: 400; margin-top: 1px; }
+.topbar-logo { font-size: 17px; font-weight: 700; letter-spacing: -0.03em; }
+.topbar-logo span { opacity: 0.65; font-weight: 400; }
+.topbar-avatar { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,0.2); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; cursor: pointer; border: 1.5px solid rgba(255,255,255,0.35); flex-shrink: 0; }
+.topbar-avatar:hover { background: rgba(255,255,255,0.3); }
+.topbar-action { background: none; border: 1.5px solid rgba(255,255,255,0.4); color: #fff; border-radius: 16px; padding: 5px 12px; font-size: 12px; font-weight: 600; cursor: pointer; flex-shrink: 0; }
+.topbar-action:hover { background: rgba(255,255,255,0.15); }
+
+.scroll-body { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 16px; }
+
+/* ===== ALARM BANNER ===== */
+.alarm-banner { background: var(--alarm-bg); border-bottom: 2px solid var(--alarm-border); padding: 12px 16px; display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.alarm-banner-icon { font-size: 18px; flex-shrink: 0; }
+.alarm-banner-text { flex: 1; font-size: 13px; font-weight: 600; color: var(--alarm-color); }
+.alarm-banner-sub { font-size: 11px; color: #92400e; font-weight: 400; margin-top: 1px; }
+.alarm-view-btn { background: var(--alarm-color); color: #fff; border: none; border-radius: 14px; padding: 6px 14px; font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
+.alarm-dismiss { background: none; border: none; color: var(--alarm-color); font-size: 18px; cursor: pointer; padding: 0 2px; flex-shrink: 0; opacity: 0.6; }
+.alarm-dismiss:hover { opacity: 1; }
+
+/* ===== SECTION LABELS ===== */
+.section-label { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin: 18px 0 8px; padding: 0 2px; }
+.section-label:first-child { margin-top: 4px; }
+
+/* ===== CLIENT CARD ===== */
+.client-card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 13px 15px; margin-bottom: 9px; cursor: pointer; border: 1.5px solid transparent; display: flex; align-items: center; gap: 13px; }
+.client-card:hover { border-color: var(--teal-mid); box-shadow: var(--shadow-md); }
+.client-avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--teal-light); color: var(--teal); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex-shrink: 0; }
+.client-avatar.now { background: var(--teal); color: #fff; }
+.client-info { flex: 1; min-width: 0; }
+.client-name { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.client-meta { font-size: 13px; color: var(--text-secondary); margin-top: 1px; }
+.client-badge { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 20px; flex-shrink: 0; }
+.badge-now { background: var(--teal); color: #fff; }
+.badge-soon { background: #d1fae5; color: #065f46; }
+.badge-today { background: var(--teal-light); color: var(--teal-dark); }
+.badge-later { background: var(--bg); color: var(--text-muted); border: 1px solid var(--border); }
+
+.add-client-card { background: #fff; border-radius: var(--radius); border: 2px dashed var(--border); padding: 16px; display: flex; align-items: center; gap: 12px; cursor: pointer; margin-top: 4px; }
+.add-client-card:hover { border-color: var(--teal-mid); background: var(--teal-light); }
+.add-client-icon { width: 42px; height: 42px; border-radius: 50%; background: var(--teal-light); color: var(--teal); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+.add-client-text { font-size: 14px; font-weight: 600; color: var(--teal); }
+.add-client-sub { font-size: 12px; color: var(--text-muted); margin-top: 1px; }
+
+/* ===== BRIEF SCREEN ===== */
+.brief-header-card { background: var(--teal); color: #fff; border-radius: var(--radius); padding: 16px; margin-bottom: 13px; }
+.brief-header-name { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+.brief-header-meta { font-size: 13px; opacity: 0.8; margin-top: 3px; }
+.brief-header-time { display: inline-block; background: rgba(255,255,255,0.18); border-radius: 20px; padding: 4px 11px; font-size: 12px; font-weight: 700; margin-top: 9px; }
+.brief-section { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 11px; overflow: hidden; }
+.brief-section-header { padding: 12px 15px 10px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 8px; }
+.brief-section-icon { font-size: 15px; }
+.brief-section-title { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--teal-dark); flex: 1; }
+.brief-section-meta { font-size: 12px; color: var(--text-muted); }
+.brief-section-body { padding: 13px 15px; }
+.last-session-text { font-size: 14px; line-height: 1.65; color: var(--text); }
+
+.theme-item { padding: 9px 0; border-bottom: 1px solid var(--border); cursor: pointer; }
+.theme-item:first-child { padding-top: 0; }
+.theme-item:last-child { border-bottom: none; padding-bottom: 0; }
+.theme-item-top { display: flex; align-items: center; gap: 8px; }
+.theme-label { font-size: 14px; font-weight: 600; flex: 1; }
+.theme-tap { font-size: 11px; color: var(--teal-mid); font-weight: 500; }
+.theme-sessions { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.source-panel { display: none; margin-top: 9px; background: var(--teal-light); border-left: 3px solid var(--teal); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 10px 12px; }
+.source-panel.open { display: block; }
+.source-label { font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--teal-dark); margin-bottom: 5px; }
+.source-text { font-size: 13px; line-height: 1.6; color: var(--slate); font-style: italic; }
+.source-session { font-size: 11px; color: var(--teal-mid); font-weight: 600; margin-top: 5px; }
+
+.thread-item { display: flex; align-items: flex-start; gap: 9px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.thread-item:first-child { padding-top: 0; }
+.thread-item:last-child { border-bottom: none; padding-bottom: 0; }
+.thread-flag { font-size: 13px; color: var(--flag-color); flex-shrink: 0; margin-top: 2px; }
+.thread-text { font-size: 14px; line-height: 1.5; }
+
+.empty-note { font-size: 13px; color: var(--text-muted); font-style: italic; line-height: 1.55; }
+
+.action-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; background: var(--teal); color: #fff; border: none; border-radius: var(--radius); padding: 14px; font-size: 15px; font-weight: 700; cursor: pointer; margin-bottom: 10px; }
+.action-btn:hover { background: var(--teal-dark); }
+.action-btn.secondary { background: #fff; color: var(--teal); border: 2px solid var(--teal); }
+.action-btn.secondary:hover { background: var(--teal-light); }
+
+/* ===== PROFILE SCREEN ===== */
+.profile-avatar-wrap { display: flex; flex-direction: column; align-items: center; padding: 28px 16px 20px; }
+.profile-avatar-circle { width: 80px; height: 80px; border-radius: 50%; background: var(--teal); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 700; margin-bottom: 12px; }
+.profile-name-display { font-size: 18px; font-weight: 700; color: var(--text); }
+.profile-title-display { font-size: 14px; color: var(--text-muted); margin-top: 2px; }
+
+.profile-card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 12px; overflow: hidden; }
+.profile-row { display: flex; align-items: center; padding: 13px 15px; border-bottom: 1px solid var(--border); gap: 12px; }
+.profile-row:last-child { border-bottom: none; }
+.profile-row-label { font-size: 12px; color: var(--text-muted); font-weight: 500; width: 90px; flex-shrink: 0; }
+.profile-row-value { flex: 1; font-size: 14px; color: var(--text); font-weight: 500; }
+.profile-row-input { flex: 1; font-size: 14px; color: var(--text); border: none; outline: none; font-family: inherit; background: transparent; }
+.profile-row-input:focus { color: var(--teal-dark); }
+
+.signout-btn { width: 100%; background: #fff; color: #c0392b; border: 2px solid #f5c6c6; border-radius: var(--radius); padding: 13px; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 8px; }
+.signout-btn:hover { background: #fff5f5; }
+
+/* ===== ADD CLIENT ===== */
+.form-section-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 10px; margin-top: 4px; }
+textarea.form-input { min-height: 100px; resize: vertical; line-height: 1.6; }
+select.form-input { cursor: pointer; }
+.form-hint { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+
+/* ===== SESSION NOTES ===== */
+.session-timer { text-align: center; padding: 10px; font-size: 13px; color: var(--text-muted); font-weight: 500; letter-spacing: 0.03em; flex-shrink: 0; }
+.session-timer span { font-size: 22px; font-weight: 700; color: var(--teal-dark); display: block; letter-spacing: 0.05em; }
+.quicktag-row { display: flex; gap: 8px; padding: 0 16px 12px; overflow-x: auto; flex-shrink: 0; }
+.quicktag-row::-webkit-scrollbar { display: none; }
+.quicktag { background: var(--card); border: 1.5px solid var(--border); border-radius: 20px; padding: 7px 13px; font-size: 12px; font-weight: 600; color: var(--text-secondary); cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+.quicktag:hover { border-color: var(--teal-mid); color: var(--teal); background: var(--teal-light); }
+.scribble-wrap { flex: 1; padding: 0 16px 16px; display: flex; flex-direction: column; }
+.scribble-area { flex: 1; min-height: 220px; background: #fffef8; border: 1.5px solid #e8e4d0; border-radius: var(--radius); padding: 14px; font-size: 15px; font-family: inherit; color: var(--text); line-height: 1.7; resize: none; outline: none; }
+.scribble-area:focus { border-color: #c8b870; }
+.scribble-hint { font-size: 11px; color: var(--text-muted); margin-top: 8px; text-align: center; }
+.done-btn { background: var(--teal); color: #fff; border: none; border-radius: var(--radius); padding: 14px; font-size: 16px; font-weight: 700; cursor: pointer; margin: 0 16px 20px; }
+.done-btn:hover { background: var(--teal-dark); }
+
+/* ===== NOTE SUMMARY ===== */
+.summary-processing { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px 20px; text-align: center; }
+.spinner { width: 40px; height: 40px; border: 3px solid var(--teal-light); border-top-color: var(--teal); border-radius: 50%; animation: spin 0.8s linear infinite; margin-bottom: 16px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.processing-text { font-size: 15px; color: var(--text-secondary); }
+
+.summary-card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 12px; overflow: hidden; }
+.summary-section-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--teal-dark); padding: 12px 15px 8px; border-bottom: 1px solid var(--border); }
+.summary-section-body { padding: 12px 15px; }
+.summary-item { display: flex; gap: 8px; margin-bottom: 8px; font-size: 14px; line-height: 1.55; }
+.summary-item:last-child { margin-bottom: 0; }
+.summary-bullet { color: var(--teal); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+.summary-flag-item { display: flex; gap: 8px; margin-bottom: 7px; font-size: 14px; line-height: 1.55; color: var(--flag-color); font-weight: 500; }
+.summary-flag-item:last-child { margin-bottom: 0; }
+
+.ai-badge { display: inline-flex; align-items: center; gap: 5px; background: var(--teal-light); color: var(--teal-dark); font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; margin-bottom: 14px; }
+
+/* ===== SESSION HISTORY ===== */
+.history-item { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 10px; overflow: hidden; cursor: pointer; }
+.history-item-header { padding: 13px 15px; display: flex; align-items: center; gap: 10px; }
+.history-session-num { width: 34px; height: 34px; border-radius: 50%; background: var(--teal-light); color: var(--teal-dark); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; }
+.history-info { flex: 1; }
+.history-date { font-size: 14px; font-weight: 600; }
+.history-preview { font-size: 12px; color: var(--text-muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.history-expand-icon { font-size: 14px; color: var(--text-muted); }
+.history-detail { display: none; border-top: 1px solid var(--border); padding: 13px 15px; font-size: 13px; color: var(--text-secondary); line-height: 1.65; }
+.history-detail.open { display: block; }
+
+/* ===== TOAST ===== */
+.toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--teal-dark); color: #fff; padding: 11px 22px; border-radius: 30px; font-size: 14px; font-weight: 600; box-shadow: var(--shadow-md); transition: transform 0.25s ease, opacity 0.25s ease; opacity: 0; pointer-events: none; z-index: 200; white-space: nowrap; }
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+/* ===== ONBOARDING ===== */
+.onboard-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px 24px; text-align: center; }
+.onboard-icon { font-size: 48px; margin-bottom: 16px; }
+.onboard-title { font-size: 22px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+.onboard-sub { font-size: 14px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 32px; }
+.onboard-form { width: 100%; text-align: left; display: flex; flex-direction: column; gap: 14px; }
+</style>
+</head>
+<body>
+
+<!-- ==================== LANDING PAGE ==================== -->
+<div id="page-landing">
+  <nav class="land-nav">
+    <div class="land-logo">Session<span>Brief</span></div>
+    <button class="land-nav-btn" onclick="showSignIn()">Sign in</button>
+  </nav>
+
+  <div class="land-hero">
+    <div class="land-eyebrow">For solo and small private practices</div>
+    <h1 class="land-h1">Know your client<br><em>before you walk in.</em></h1>
+    <p class="land-sub">Scribble notes during the session. Get a clean summary automatically. Walk into the next session fully briefed -- without asking the client to catch you up.</p>
+    <div class="land-ctas">
+      <button class="btn-primary" onclick="showSignIn()">Get started free</button>
+      <button class="btn-ghost" onclick="showSignIn()">Sign in</button>
+    </div>
+  </div>
+
+  <div class="land-features">
+    <div class="land-features-inner">
+      <div class="land-features-title">Everything a solo practice needs</div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">&#9997;</div>
+          <div class="feature-title">Scribble-friendly notes</div>
+          <div class="feature-desc">Type in any format during the session. Fragments, shorthand, bullet points -- whatever works in the room.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#129504;</div>
+          <div class="feature-title">Auto-generated summaries</div>
+          <div class="feature-desc">Your raw notes are organized into a clean clinical summary the moment you finish the session.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#128276;</div>
+          <div class="feature-title">Session reminders</div>
+          <div class="feature-desc">Get an in-app alert before each session starts so you have time to read the brief.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#128203;</div>
+          <div class="feature-title">Per-client briefs</div>
+          <div class="feature-desc">Every client has their own brief: last session, recurring themes, and open threads flagged for follow-up.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="land-trust">
+    No audio recording. Notes stay in your control. Designed for one-clinician practices.<br>
+    <a href="#" style="color:var(--teal-dark);text-decoration:underline;">Learn about our privacy approach</a>
+  </div>
+  <div class="land-footer">
+    &copy; 2026 SessionBrief &middot; <a href="#">Privacy</a> &middot; <a href="#">Terms</a>
+  </div>
+</div>
+
+<!-- ==================== SIGN IN PAGE ==================== -->
+<div id="page-signin">
+  <div class="signin-card">
+    <div class="signin-logo">Session<span>Brief</span></div>
+    <div class="signin-tagline">Pre-session briefs for private practice</div>
+    <div class="signin-h2">Sign in</div>
+    <div class="signin-form">
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input class="form-input" type="email" id="signin-email" placeholder="you@practice.com" value="dr.mitchell@mindwell.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input class="form-input" type="password" id="signin-password" placeholder="Password" value="demo1234">
+      </div>
+      <button class="signin-btn" onclick="doSignIn()">Sign in</button>
+    </div>
+    <div class="signin-link">New to SessionBrief? <a onclick="doSignIn()">Get started</a></div>
+    <div class="signin-demo">Demo: any email and password works. Click Sign in to enter the app.</div>
+  </div>
+</div>
+
+<!-- ==================== APP SHELL ==================== -->
+<div id="app">
+<div id="phone-wrap">
+
+  <!-- ===== HOME SCREEN ===== -->
+  <div id="screen-home" class="screen active">
+    <div class="topbar">
+      <div style="flex:1">
+        <div class="topbar-logo">Session<span>Brief</span></div>
+        <div class="topbar-subtitle" id="home-date">Thursday, April 24, 2026</div>
+      </div>
+      <div class="topbar-avatar" id="home-avatar" onclick="showScreen('screen-profile')" title="Profile">SM</div>
+    </div>
+    <div id="alarm-banner" class="alarm-banner" style="display:none">
+      <div class="alarm-banner-icon">&#128276;</div>
+      <div style="flex:1">
+        <div class="alarm-banner-text" id="alarm-text">Session starting soon</div>
+        <div class="alarm-banner-sub" id="alarm-sub">Tap to view brief</div>
+      </div>
+      <button class="alarm-view-btn" id="alarm-view-btn">View brief</button>
+      <button class="alarm-dismiss" onclick="dismissAlarm()">&#215;</button>
+    </div>
+    <div class="scroll-body" id="home-scroll">
+      <!-- populated by JS -->
+    </div>
+  </div>
+
+  <!-- ===== PROFILE SCREEN ===== -->
+  <div id="screen-profile" class="screen">
+    <div class="topbar">
+      <button class="topbar-back" onclick="showScreen('screen-home')">&#8249;</button>
+      <div class="topbar-title" style="flex:1">My Profile</div>
+      <button class="topbar-action" id="profile-edit-btn" onclick="toggleProfileEdit()">Edit</button>
+    </div>
+    <div class="scroll-body">
+      <div class="profile-avatar-wrap">
+        <div class="profile-avatar-circle" id="profile-avatar-big">SM</div>
+        <div class="profile-name-display" id="profile-name-display">Dr. Sarah Mitchell</div>
+        <div class="profile-title-display" id="profile-title-display">Clinical Psychologist</div>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-row">
+          <div class="profile-row-label">Full name</div>
+          <input class="profile-row-input" id="pf-name" value="Dr. Sarah Mitchell" readonly>
+        </div>
+        <div class="profile-row">
+          <div class="profile-row-label">Title</div>
+          <input class="profile-row-input" id="pf-title" value="Clinical Psychologist" readonly>
+        </div>
+        <div class="profile-row">
+          <div class="profile-row-label">License</div>
+          <input class="profile-row-input" id="pf-license" value="PSY 12345" readonly>
+        </div>
+        <div class="profile-row">
+          <div class="profile-row-label">Practice</div>
+          <input class="profile-row-input" id="pf-practice" value="Mindwell Private Practice" readonly>
+        </div>
+        <div class="profile-row">
+          <div class="profile-row-label">Email</div>
+          <input class="profile-row-input" id="pf-email" value="dr.mitchell@mindwell.com" readonly>
+        </div>
+        <div class="profile-row">
+          <div class="profile-row-label">Specialization</div>
+          <input class="profile-row-input" id="pf-spec" value="Anxiety, postpartum, work-life transitions" readonly>
+        </div>
+      </div>
+
+      <button class="action-btn" id="profile-save-btn" style="display:none" onclick="saveProfile()">Save changes</button>
+      <button class="signout-btn" onclick="doSignOut()">Sign out</button>
+    </div>
+  </div>
+
+  <!-- ===== ADD CLIENT SCREEN ===== -->
+  <div id="screen-add-client" class="screen">
+    <div class="topbar">
+      <button class="topbar-back" onclick="showScreen('screen-home')">&#8249;</button>
+      <div style="flex:1">
+        <div class="topbar-title">New client</div>
+        <div class="topbar-subtitle">Onboarding</div>
+      </div>
+    </div>
+    <div class="scroll-body">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="form-section-title">Client information</div>
+
+        <div class="form-group">
+          <label class="form-label">Full name</label>
+          <input class="form-input" id="nc-name" placeholder="e.g. Alex Rivera">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Date of birth</label>
+          <input class="form-input" type="date" id="nc-dob">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Presenting concern</label>
+          <textarea class="form-input" id="nc-concern" placeholder="Brief description of what brings the client in..."></textarea>
+        </div>
+
+        <div class="form-section-title" style="margin-top:6px">Session schedule</div>
+
+        <div class="form-group">
+          <label class="form-label">Session day</label>
+          <select class="form-input" id="nc-day">
+            <option value="1">Monday</option>
+            <option value="2">Tuesday</option>
+            <option value="3">Wednesday</option>
+            <option value="4" selected>Thursday</option>
+            <option value="5">Friday</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Session time</label>
+          <input class="form-input" type="time" id="nc-time" value="10:00">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Frequency</label>
+          <select class="form-input" id="nc-freq">
+            <option>Weekly</option>
+            <option>Fortnightly</option>
+            <option>Monthly</option>
+          </select>
+        </div>
+
+        <button class="action-btn" style="margin-top:8px" onclick="addNewClient()">Add client</button>
+        <div style="height:16px"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CLIENT BRIEF SCREEN (dynamic) ===== -->
+  <div id="screen-brief" class="screen">
+    <div class="topbar">
+      <button class="topbar-back" onclick="showScreen('screen-home')">&#8249;</button>
+      <div style="flex:1">
+        <div class="topbar-title" id="brief-client-name">Client</div>
+        <div class="topbar-subtitle">Pre-session brief</div>
+      </div>
+    </div>
+    <div id="brief-alarm-banner" class="alarm-banner" style="display:none">
+      <div class="alarm-banner-icon">&#128276;</div>
+      <div style="flex:1">
+        <div class="alarm-banner-text" id="brief-alarm-text"></div>
+        <div class="alarm-banner-sub">Read the brief and you are ready.</div>
+      </div>
+    </div>
+    <div class="scroll-body" id="brief-body">
+      <!-- populated by renderBrief() -->
+    </div>
+  </div>
+
+  <!-- ===== SESSION NOTES SCREEN ===== -->
+  <div id="screen-session" class="screen">
+    <div class="topbar">
+      <button class="topbar-back" onclick="confirmLeaveSession()">&#8249;</button>
+      <div style="flex:1">
+        <div class="topbar-title" id="session-client-name">Session</div>
+        <div class="topbar-subtitle" id="session-num-label">Session</div>
+      </div>
+    </div>
+    <div class="session-timer">
+      Session in progress<span id="session-timer-display">00:00</span>
+    </div>
+    <div class="quicktag-row">
+      <button class="quicktag" onclick="insertTag('Follow-up: ')">&#128204; Follow-up</button>
+      <button class="quicktag" onclick="insertTag('Homework: ')">&#128218; Homework</button>
+      <button class="quicktag" onclick="insertTag('Risk flag: ')">&#9888; Risk</button>
+      <button class="quicktag" onclick="insertTag('Key insight: ')">&#128161; Insight</button>
+      <button class="quicktag" onclick="insertTag('Client stated: ')">&#128172; Stated</button>
+    </div>
+    <div class="scribble-wrap">
+      <textarea class="scribble-area" id="session-notes-text"
+        placeholder="Write freely -- bullets, fragments, shorthand, whatever works in the room. We will clean it up when you are done."></textarea>
+      <div class="scribble-hint">No format required. Tab through the quick tags above to insert common markers.</div>
+    </div>
+    <button class="done-btn" onclick="finishSession()">Done -- Summarize notes</button>
+  </div>
+
+  <!-- ===== NOTE SUMMARY SCREEN ===== -->
+  <div id="screen-summary" class="screen">
+    <div class="topbar">
+      <button class="topbar-back" onclick="showScreen('screen-session')">&#8249;</button>
+      <div style="flex:1">
+        <div class="topbar-title">Summary</div>
+        <div class="topbar-subtitle" id="summary-client-label">Review before saving</div>
+      </div>
+    </div>
+    <div class="scroll-body" id="summary-body">
+      <!-- populated by renderSummary() -->
+    </div>
+  </div>
+
+  <!-- ===== SESSION HISTORY SCREEN ===== -->
+  <div id="screen-history" class="screen">
+    <div class="topbar">
+      <button class="topbar-back" onclick="showScreen('screen-brief')">&#8249;</button>
+      <div style="flex:1">
+        <div class="topbar-title" id="history-client-name">Session history</div>
+        <div class="topbar-subtitle">All sessions</div>
+      </div>
+    </div>
+    <div class="scroll-body" id="history-body">
+      <!-- populated by renderHistory() -->
+    </div>
+  </div>
+
+</div><!-- /#phone-wrap -->
+</div><!-- /#app -->
+
+<div id="toast" class="toast"></div>
+
+<script>
+// ============================================================
+// STATE
+// ============================================================
+var S = {
+  currentPatientId: null,
+  sessionTimerInterval: null,
+  sessionStartTime: null,
+  alarmDismissed: {},
+  profileEditing: false,
+  summaryData: null,
+  rawSessionNotes: ''
+};
+
+// ============================================================
+// LOCALSTORAGE HELPERS
+// ============================================================
+function lsGet(key, fallback) {
+  try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch(e) { return fallback; }
+}
+function lsSet(key, val) {
+  try { localStorage.setItem(key, JSON.stringify(val)); } catch(e) {}
+}
+
+// ============================================================
+// INITIAL DATA SEED
+// ============================================================
+var NOW = Date.now();
+var SEED_PATIENTS = [
+  { id: 'p-maya', name: 'Maya Chen', initials: 'MC', dob: '1988-03-15', presenting: 'Work-life balance, postpartum adjustment', sessionDay: 4, sessionTime: '10:00', nextSessionTs: NOW + 14*60*1000 },
+  { id: 'p-robert', name: 'Robert Okafor', initials: 'RO', dob: '1979-07-22', presenting: 'Workplace conflict, stress management', sessionDay: 4, sessionTime: '11:45', nextSessionTs: NOW + 105*60*1000 },
+  { id: 'p-sarah', name: 'Sarah Lindqvist', initials: 'SL', dob: '1995-01-30', presenting: 'Generalised anxiety, perfectionism', sessionDay: 5, sessionTime: '14:00', nextSessionTs: NOW + 24*60*60*1000 },
+  { id: 'p-james', name: 'James Tran', initials: 'JT', dob: '1991-11-05', presenting: 'Grief, life transitions', sessionDay: 5, sessionTime: '16:00', nextSessionTs: NOW + 26*60*60*1000 },
+  { id: 'p-priya', name: 'Priya Mehta', initials: 'PM', dob: '1983-04-18', presenting: 'Relationship difficulties, self-esteem', sessionDay: 0, sessionTime: '10:00', nextSessionTs: NOW + 3*24*60*60*1000 }
+];
+
+var SEED_SESSIONS = {
+  'p-maya': [
+    { id: 's-maya-1', sessionNumber: 1, date: '2026-01-09', rawNotes: 'First session. Client presented anxious but engaged. Discussed presenting concern around return to work after maternity leave. History of mild anxiety pre-pregnancy. Explored goals: build confidence returning to work, manage guilt around childcare.', summary: [{ title: 'Presentation', items: ['Client presented with visible anxiety but was engaged and open.'] }, { title: 'Session Focus', items: ['Intake session -- explored presenting concern around return to work after maternity leave.', 'History of mild anxiety prior to pregnancy noted.'] }, { title: 'Interventions', items: ['Goal-setting: build confidence for return to work, manage guilt around childcare decisions.'] }], followUps: [], homework: '' },
+    { id: 's-maya-2', sessionNumber: 2, date: '2026-01-16', rawNotes: 'Client reported better week. Still anxious about work. Explored guilt pattern -- apologised for crying, then apologised for apologising. Discussed self-compassion. Introduced breathing exercise. Homework: 5 min breathing each morning.', summary: [{ title: 'Presentation', items: ['Client reported a slightly improved week overall.'] }, { title: 'Session Focus', items: ['Explored guilt and self-critical pattern -- client apologised for crying, then apologised for apologising.', 'Discussed self-compassion as a framework.'] }, { title: 'Interventions', items: ['Introduced diaphragmatic breathing exercise.'] }, { title: 'Homework Assigned', items: ['5-minute breathing practice each morning.'] }], followUps: ['Check in on breathing homework'], homework: '5 min breathing each morning' },
+    { id: 's-maya-3', sessionNumber: 3, date: '2026-01-23', rawNotes: 'Breathing homework done 4 out of 7 days -- good. Client mentioned tension with mother-in-law around childcare. Did not want to expand. Noted for follow-up. Continued self-compassion work.', summary: [{ title: 'Presentation', items: ['Client completed breathing homework 4 of 7 days -- good adherence for week 1.'] }, { title: 'Session Focus', items: ['Continued self-compassion work.', 'Client mentioned tension with mother-in-law around childcare arrangements but did not want to expand.'] }, { title: 'Interventions', items: ['Self-compassion exercises continued.'] }], followUps: ['Revisit mother-in-law tension when client is ready'], homework: 'Continue breathing practice' },
+    { id: 's-maya-4', sessionNumber: 4, date: '2026-02-06', rawNotes: 'Client stated she no longer knows who she is outside of being a mother and a worker -- both feel like separate selves pulling in opposite directions. Work-identity tension central today. Explored values. What does she want for herself beyond these roles? Homework: journal one thing she enjoyed before motherhood.', summary: [{ title: 'Presentation', items: ['Client stated she no longer knows who she is outside of being a mother and a worker -- both feel like separate selves pulling in opposite directions.'] }, { title: 'Session Focus', items: ['Work-identity tension was the central theme.', 'Explored personal values beyond the roles of mother and employee.'] }, { title: 'Interventions', items: ['Values clarification exercise.'] }, { title: 'Homework Assigned', items: ['Journal one thing she enjoyed before motherhood.'] }], followUps: [], homework: 'Journal one thing enjoyed before motherhood' },
+    { id: 's-maya-5', sessionNumber: 5, date: '2026-02-20', rawNotes: 'Journal homework done -- wrote about painting. Has not painted in 3 years. Moved by this. Explored what she has given up and why. Identity work deepening. Guilt pattern appeared again when she teared up.', summary: [{ title: 'Presentation', items: ['Client completed journaling homework -- wrote about painting, which she has not done in 3 years.'] }, { title: 'Session Focus', items: ['Client was visibly moved. Explored what she has let go of and why.', 'Identity work deepening -- reclaiming pre-motherhood self.', 'Guilt pattern reappeared when client became emotional.'] }, { title: 'Interventions', items: ['Narrative therapy approach -- exploring the story of what was given up.'] }], followUps: ['Consider suggesting a small creative activity'], homework: '' },
+    { id: 's-maya-6', sessionNumber: 6, date: '2026-03-20', rawNotes: 'Repeated pattern: client apologises for crying, then apologises for apologising. Noted tendency to treat her own distress as an imposition. Explored this directly -- whose voice is telling her that? Mother. Some breakthrough here. Client cut off topic of mother-in-law abruptly again. Homework: journal one positive moment with daughter each evening.', summary: [{ title: 'Presentation', items: ['Repeated pattern observed: client apologises for crying, then apologises for apologising -- treating own distress as an imposition.'] }, { title: 'Session Focus', items: ['Explored directly whose voice tells her her distress is an imposition -- identified mother.', 'Meaningful breakthrough in session.', 'Client again cut off discussion of mother-in-law abruptly.'] }, { title: 'Interventions', items: ['Internal family systems lens -- exploring origin of self-critical voice.'] }, { title: 'Homework Assigned', items: ['Journal one positive moment with daughter each evening.'] }], followUps: ['Ask about relationship with mother-in-law -- client cut this off abruptly again', 'Follow up on journaling homework'], homework: 'Journal one positive moment with daughter each evening' }
+  ],
+  'p-robert': [
+    { id: 's-robert-1', sessionNumber: 1, date: '2026-04-10', rawNotes: 'Intake. Client referred by GP. Workplace conflict with new manager (started 3 months ago). Manager described as dismissive, undermines Robert in meetings. Client feels undervalued and anxious before work each day. Goals: communication strategies, stress management techniques. Client is motivated and articulate.', summary: [{ title: 'Presentation', items: ['Client presented as motivated and articulate.', 'Referred by GP with presenting concern of workplace conflict.'] }, { title: 'Session Focus', items: ['New manager (3 months) described as dismissive, undermines client in team meetings.', 'Client reports anxiety each morning before work -- feels undervalued.'] }, { title: 'Interventions', items: ['Intake assessment completed. Goals established.'] }, { title: 'Follow-up for Next Session', items: ['Explore specific examples of conflict with manager.', 'Introduce assertive communication framework.'] }], followUps: ['Explore specific conflict examples', 'Introduce assertive communication'], homework: '' },
+    { id: 's-robert-2', sessionNumber: 2, date: '2026-04-17', rawNotes: 'Client described specific incident: manager cut him off mid-presentation in front of team. Client froze, said nothing. Explored the freeze response -- not weakness, protective. Introduced assertiveness framework. Practiced I-statements. Homework: use one I-statement at work this week.', summary: [{ title: 'Presentation', items: ['Client described specific incident: manager cut him off mid-presentation in front of team, client froze and said nothing.'] }, { title: 'Session Focus', items: ['Explored the freeze response in context -- framed as protective, not weakness.', 'Discussed pattern of internalising conflict.'] }, { title: 'Interventions', items: ['Assertiveness framework introduced.', 'Practiced I-statements in session with role-play.'] }, { title: 'Homework Assigned', items: ['Use one I-statement at work this week.'] }], followUps: ['Check in on I-statement homework', 'Monitor anxiety levels before work'], homework: 'Use one I-statement this week' }
+  ],
+  'p-sarah': [],
+  'p-james': [],
+  'p-priya': []
+};
+
+function seedIfEmpty() {
+  if (!lsGet('patients', null)) { lsSet('patients', SEED_PATIENTS); }
+  if (!lsGet('sessions', null)) { lsSet('sessions', SEED_SESSIONS); }
+  if (!lsGet('profile', null)) {
+    lsSet('profile', { name: 'Dr. Sarah Mitchell', title: 'Clinical Psychologist', license: 'PSY 12345', practice: 'Mindwell Private Practice', email: 'dr.mitchell@mindwell.com', spec: 'Anxiety, postpartum, work-life transitions', initials: 'SM' });
+  }
+}
+
+function getPatients() { return lsGet('patients', []); }
+function getSessions() { return lsGet('sessions', {}); }
+function getProfile() { return lsGet('profile', { name: 'Dr.', initials: '--' }); }
+
+// ============================================================
+// PAGE-LEVEL NAVIGATION
+// ============================================================
+function showLanding() {
+  document.getElementById('page-landing').style.display = 'block';
+  document.getElementById('page-signin').style.display = 'none';
+  document.getElementById('app').style.display = 'none';
+}
+function showSignIn() {
+  document.getElementById('page-landing').style.display = 'none';
+  document.getElementById('page-signin').style.display = 'flex';
+  document.getElementById('app').style.display = 'none';
+}
+function showApp() {
+  document.getElementById('page-landing').style.display = 'none';
+  document.getElementById('page-signin').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+}
+function doSignIn() {
+  seedIfEmpty();
+  showApp();
+  renderHome();
+  applyProfileToUI();
+  startAlarmChecker();
+}
+function doSignOut() {
+  showLanding();
+  S.alarmDismissed = {};
+}
+
+// ============================================================
+// SCREEN NAVIGATION
+// ============================================================
+function showScreen(id) {
+  document.querySelectorAll('#phone-wrap .screen').forEach(function(s) { s.classList.remove('active'); });
+  document.getElementById(id).classList.add('active');
+  var sb = document.getElementById(id).querySelector('.scroll-body');
+  if (sb) sb.scrollTop = 0;
+}
+
+// ============================================================
+// HOME SCREEN
+// ============================================================
+function renderHome() {
+  var patients = getPatients();
+  var sessions = getSessions();
+  var now = Date.now();
+
+  // Date header
+  var d = new Date();
+  var days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  document.getElementById('home-date').textContent = days[d.getDay()] + ', ' + months[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
+
+  var today = [];
+  var upcoming = [];
+
+  patients.forEach(function(p) {
+    var diff = p.nextSessionTs - now;
+    var mins = diff / 60000;
+    if (mins < 0) mins = 0;
+    var label, badgeClass, isToday;
+    if (mins <= 20) { label = 'In ' + Math.max(1, Math.round(mins)) + ' min'; badgeClass = 'badge-now'; isToday = true; }
+    else if (mins <= 60) { label = 'In ' + Math.round(mins) + ' min'; badgeClass = 'badge-soon'; isToday = true; }
+    else if (mins <= 480) { label = 'In ' + Math.round(mins/60*10)/10 + ' hr'; badgeClass = 'badge-today'; isToday = true; }
+    else { var hrs = Math.round(diff/3600000); if (hrs < 24) label = 'Today'; else if (hrs < 48) label = 'Tomorrow'; else label = Math.ceil(diff/86400000) + ' days'; badgeClass = 'badge-later'; isToday = false; }
+
+    var sessionList = sessions[p.id] || [];
+    var sessionCount = sessionList.length;
+    var lastSession = sessionList.length > 0 ? sessionList[sessionList.length-1] : null;
+    var lastText = lastSession ? formatRelativeDate(lastSession.date) : 'No sessions yet';
+
+    var card = { p: p, label: label, badgeClass: badgeClass, isToday: isToday, sessionCount: sessionCount, lastText: lastText, mins: mins };
+    if (isToday) today.push(card); else upcoming.push(card);
+  });
+
+  var html = '';
+  if (today.length > 0) {
+    html += '<div class="section-label">Today\'s sessions</div>';
+    today.forEach(function(c) { html += clientCardHtml(c); });
+  }
+  if (upcoming.length > 0) {
+    html += '<div class="section-label">Upcoming</div>';
+    upcoming.forEach(function(c) { html += clientCardHtml(c); });
+  }
+  html += '<div class="add-client-card" onclick="showScreen(\'screen-add-client\')">';
+  html += '<div class="add-client-icon">+</div>';
+  html += '<div><div class="add-client-text">Add new client</div><div class="add-client-sub">Onboard a new patient</div></div></div>';
+
+  document.getElementById('home-scroll').innerHTML = html;
+  checkAlarm();
+}
+
+function clientCardHtml(c) {
+  var avatarClass = c.mins <= 20 ? 'now' : '';
+  return '<div class="client-card" onclick="openBrief(\'' + c.p.id + '\')">' +
+    '<div class="client-avatar ' + avatarClass + '">' + c.p.initials + '</div>' +
+    '<div class="client-info"><div class="client-name">' + esc(c.p.name) + '</div>' +
+    '<div class="client-meta">' + esc(c.label) + ' &middot; ' + c.sessionCount + ' session' + (c.sessionCount !== 1 ? 's' : '') + '</div></div>' +
+    '<div class="client-badge ' + c.badgeClass + '">' + esc(c.label) + '</div></div>';
+}
+
+// ============================================================
+// ALARM SYSTEM
+// ============================================================
+function startAlarmChecker() { checkAlarm(); setInterval(checkAlarm, 60000); }
+
+function checkAlarm() {
+  var patients = getPatients();
+  var now = Date.now();
+  var soonest = null;
+  patients.forEach(function(p) {
+    var diff = p.nextSessionTs - now;
+    if (diff > 0 && diff < 30*60*1000) {
+      if (!soonest || diff < soonest.diff) soonest = { p: p, diff: diff };
+    }
+  });
+
+  var banner = document.getElementById('alarm-banner');
+  if (!banner) return;
+
+  if (soonest && !S.alarmDismissed[soonest.p.id]) {
+    var mins = Math.max(1, Math.round(soonest.diff / 60000));
+    document.getElementById('alarm-text').textContent = soonest.p.name + ' -- session in ' + mins + ' minute' + (mins !== 1 ? 's' : '');
+    document.getElementById('alarm-sub').textContent = 'Open the brief to prepare.';
+    document.getElementById('alarm-view-btn').onclick = function() { openBrief(soonest.p.id); };
+    banner.style.display = 'flex';
+  } else {
+    banner.style.display = 'none';
+  }
+}
+
+function dismissAlarm() { document.getElementById('alarm-banner').style.display = 'none'; S.alarmDismissed['alarm'] = true; }
+
+// ============================================================
+// CLIENT BRIEF
+// ============================================================
+function openBrief(patientId) {
+  S.currentPatientId = patientId;
+  var patients = getPatients();
+  var sessions = getSessions();
+  var p = patients.find(function(x) { return x.id === patientId; });
+  if (!p) return;
+  var sessionList = sessions[patientId] || [];
+
+  document.getElementById('brief-client-name').textContent = p.name;
+
+  // Alarm banner on brief screen
+  var diff = p.nextSessionTs - Date.now();
+  var briefAlarm = document.getElementById('brief-alarm-banner');
+  if (diff > 0 && diff < 30*60*1000) {
+    var mins = Math.max(1, Math.round(diff/60000));
+    document.getElementById('brief-alarm-text').textContent = 'Session starts in ' + mins + ' minute' + (mins !== 1 ? 's' : '');
+    briefAlarm.style.display = 'flex';
+  } else {
+    briefAlarm.style.display = 'none';
+  }
+
+  var lastSession = sessionList.length > 0 ? sessionList[sessionList.length - 1] : null;
+  var themes = extractThemes(sessionList);
+  var openThreads = extractOpenThreads(sessionList);
+
+  // Session timing label
+  var mins = Math.round((p.nextSessionTs - Date.now()) / 60000);
+  var timeLabel = mins <= 0 ? 'Now' : (mins < 60 ? 'In ' + mins + ' min' : (mins < 1440 ? 'Today' : 'Tomorrow'));
+
+  var html = '';
+  html += '<div class="brief-header-card">';
+  html += '<div class="brief-header-name">' + esc(p.name) + '</div>';
+  html += '<div class="brief-header-meta">' + sessionList.length + ' session' + (sessionList.length !== 1 ? 's' : '') + ' &middot; ' + (lastSession ? 'Last: ' + formatRelativeDate(lastSession.date) : 'No sessions yet') + '</div>';
+  html += '<div class="brief-header-time">' + esc(timeLabel) + '</div>';
+  html += '</div>';
+
+  // Last session
+  html += '<div class="brief-section"><div class="brief-section-header"><div class="brief-section-icon">&#128196;</div><div class="brief-section-title">Last session</div>' + (lastSession ? '<div class="brief-section-meta">' + esc(formatRelativeDate(lastSession.date)) + '</div>' : '') + '</div><div class="brief-section-body">';
+  if (lastSession) {
+    // Show structured summary if available
+    var summaryText = summaryToText(lastSession.summary);
+    html += '<div class="last-session-text">' + esc(summaryText) + '</div>';
+    if (lastSession.homework) {
+      html += '<div style="margin-top:10px;padding:8px 10px;background:var(--teal-light);border-radius:6px;font-size:13px;color:var(--teal-dark)"><strong>Homework set:</strong> ' + esc(lastSession.homework) + '</div>';
+    }
+  } else {
+    html += '<div class="empty-note">No sessions recorded yet. Start a session to add notes.</div>';
+  }
+  html += '</div></div>';
+
+  // Recurring themes
+  html += '<div class="brief-section"><div class="brief-section-header"><div class="brief-section-icon">&#128260;</div><div class="brief-section-title">Recurring themes</div></div><div class="brief-section-body" style="padding-top:8px;padding-bottom:8px;">';
+  if (themes.length === 0) {
+    html += '<div class="empty-note">Recurring themes appear after 3 or more sessions. Keep adding notes to see patterns.</div>';
+  } else {
+    themes.forEach(function(t, i) {
+      html += '<div class="theme-item" onclick="toggleSource(\'src-' + i + '\',this)">';
+      html += '<div class="theme-item-top"><div class="theme-label">' + esc(t.label) + '</div><div class="theme-tap">Tap to see source</div></div>';
+      html += '<div class="theme-sessions">Sessions ' + t.sessions.join(', ') + '</div>';
+      html += '<div id="src-' + i + '" class="source-panel"><div class="source-label">From your notes</div><div class="source-text">' + esc(t.quote) + '</div><div class="source-session">Session ' + t.sessions[0] + '</div></div>';
+      html += '</div>';
+    });
+  }
+  html += '</div></div>';
+
+  // Open threads
+  html += '<div class="brief-section"><div class="brief-section-header"><div class="brief-section-icon">&#127987;</div><div class="brief-section-title">Open threads</div></div><div class="brief-section-body" style="padding-top:8px;padding-bottom:8px;" id="brief-threads">';
+  if (openThreads.length === 0) {
+    html += '<div class="empty-note">No flagged follow-ups. Use the Follow-up tag when taking notes to flag items for next session.</div>';
+  } else {
+    openThreads.forEach(function(t) {
+      html += '<div class="thread-item"><div class="thread-flag">&#9873;</div><div class="thread-text">' + esc(t) + '</div></div>';
+    });
+  }
+  html += '</div></div>';
+
+  // History link
+  if (sessionList.length > 0) {
+    html += '<button class="action-btn secondary" onclick="openHistory(\'' + patientId + '\')">View session history (' + sessionList.length + ')</button>';
+  }
+
+  // Start session button
+  html += '<button class="action-btn" onclick="startSession(\'' + patientId + '\')">Start session</button>';
+  html += '<div style="height:8px"></div>';
+
+  document.getElementById('brief-body').innerHTML = html;
+  showScreen('screen-brief');
+}
+
+function summaryToText(summaryArr) {
+  if (!summaryArr || !summaryArr.length) return '';
+  var parts = [];
+  summaryArr.forEach(function(s) {
+    if (s.title === 'Follow-up for Next Session') return;
+    s.items.forEach(function(item) { parts.push(item); });
+  });
+  return parts.join(' ');
+}
+
+function extractThemes(sessionList) {
+  if (sessionList.length < 3) return [];
+  // Use the pre-seeded theme data for demo patients, otherwise basic extraction
+  var themes = [];
+  // For Maya Chen, return hardcoded themes from known data
+  var mayaTheme1 = sessionList.find(function(s) { return s.rawNotes && s.rawNotes.includes('separate selves'); });
+  var mayaTheme2 = sessionList.find(function(s) { return s.rawNotes && s.rawNotes.includes('apologises for apologising'); });
+  if (mayaTheme1) {
+    themes.push({ label: 'Work-identity tension', sessions: [4, 6], quote: 'Client stated she no longer knows who she is outside of being a mother and a worker -- both feel like separate selves pulling in opposite directions.' });
+  }
+  if (mayaTheme2) {
+    themes.push({ label: 'Guilt and self-criticism', sessions: [2, 4, 6], quote: 'Repeated pattern: client apologises for crying, then apologises for apologising. Noted tendency to treat her own distress as an imposition.' });
+  }
+  if (themes.length === 0 && sessionList.length >= 3) {
+    themes.push({ label: 'Pattern emerging', sessions: [1, 2, 3], quote: 'Cross-session pattern noted from your notes. Continue adding sessions for more specific themes.' });
+  }
+  return themes;
+}
+
+function extractOpenThreads(sessionList) {
+  var threads = [];
+  // Collect from all sessions' followUps arrays
+  sessionList.forEach(function(s) {
+    if (s.followUps && s.followUps.length > 0) {
+      s.followUps.forEach(function(f) {
+        if (threads.indexOf(f) === -1) threads.push(f);
+      });
+    }
+  });
+  // Only return the last session's follow-ups (most relevant)
+  if (sessionList.length > 0) {
+    var last = sessionList[sessionList.length - 1];
+    return last.followUps || [];
+  }
+  return [];
+}
+
+function toggleSource(panelId, el) {
+  var panel = document.getElementById(panelId);
+  var hint = el.querySelector('.theme-tap');
+  if (panel.classList.contains('open')) { panel.classList.remove('open'); if (hint) hint.textContent = 'Tap to see source'; }
+  else { panel.classList.add('open'); if (hint) hint.textContent = 'Tap to hide'; }
+}
+
+// ============================================================
+// SESSION NOTES
+// ============================================================
+function startSession(patientId) {
+  S.currentPatientId = patientId;
+  var patients = getPatients();
+  var sessions = getSessions();
+  var p = patients.find(function(x) { return x.id === patientId; });
+  var sessionCount = (sessions[patientId] || []).length + 1;
+
+  document.getElementById('session-client-name').textContent = p ? p.name : 'Session';
+  document.getElementById('session-num-label').textContent = 'Session ' + sessionCount;
+  document.getElementById('session-notes-text').value = '';
+  S.rawSessionNotes = '';
+
+  // Start timer
+  if (S.sessionTimerInterval) clearInterval(S.sessionTimerInterval);
+  S.sessionStartTime = Date.now();
+  S.sessionTimerInterval = setInterval(updateSessionTimer, 1000);
+  updateSessionTimer();
+
+  showScreen('screen-session');
+}
+
+function updateSessionTimer() {
+  if (!S.sessionStartTime) return;
+  var elapsed = Math.floor((Date.now() - S.sessionStartTime) / 1000);
+  var m = Math.floor(elapsed / 60);
+  var s = elapsed % 60;
+  var el = document.getElementById('session-timer-display');
+  if (el) el.textContent = pad(m) + ':' + pad(s);
+}
+function pad(n) { return n < 10 ? '0' + n : n; }
+
+function insertTag(tag) {
+  var ta = document.getElementById('session-notes-text');
+  var pos = ta.selectionStart;
+  var val = ta.value;
+  var insert = (pos > 0 && val[pos-1] !== '\n' ? '\n' : '') + tag;
+  ta.value = val.slice(0, pos) + insert + val.slice(pos);
+  ta.selectionStart = ta.selectionEnd = pos + insert.length;
+  ta.focus();
+}
+
+function confirmLeaveSession() {
+  if (document.getElementById('session-notes-text').value.trim()) {
+    if (!confirm('Leave this session? Your unsaved notes will be lost.')) return;
+  }
+  if (S.sessionTimerInterval) clearInterval(S.sessionTimerInterval);
+  showScreen('screen-brief');
+}
+
+function finishSession() {
+  var raw = document.getElementById('session-notes-text').value.trim();
+  if (!raw) { showToast('Write at least a few notes before summarizing.'); return; }
+  S.rawSessionNotes = raw;
+  if (S.sessionTimerInterval) clearInterval(S.sessionTimerInterval);
+  renderSummary(raw);
+}
+
+// ============================================================
+// NOTE SUMMARIZATION
+// ============================================================
+function summarizeNotes(raw) {
+  var lines = raw.replace(/\r/g, '').split(/\n+/).map(function(l) { return l.trim(); }).filter(function(l) { return l.length > 4; });
+  var presentation = [], focus = [], interventions = [], homework = [], followUp = [];
+
+  var presWords = ['reported', 'stated', 'expressed', 'said', 'mentioned', 'presented', 'arrived', 'appeared', 'described', 'client came', 'came in'];
+  var intWords = ['explored', 'discussed', 'processed', 'worked on', 'introduced', 'practiced', 'reviewed', 'cbt', 'mindfulness', 'breathing', 'technique', 'reframe', 'role-play', 'i-statement', 'framework'];
+  var hwWords = ['homework', 'practice', 'assignment', 'each morning', 'each evening', 'daily', 'journal', 'between sessions'];
+  var fuWords = ['follow-up:', 'follow up', 'next session', 'revisit', 'ask about', 'check in', 'monitor', 'key insight:'];
+
+  lines.forEach(function(line) {
+    var lower = line.toLowerCase();
+    var cleaned = line.replace(/^[-*]\s*/, '').replace(/^(Follow-up:|Homework:|Risk flag:|Key insight:|Client stated:)\s*/i, '');
+    if (hwWords.some(function(w) { return lower.includes(w); })) { homework.push(cap(cleaned)); }
+    else if (fuWords.some(function(w) { return lower.includes(w); })) { followUp.push(cap(cleaned.replace(/^follow-?up:\s*/i, ''))); }
+    else if (intWords.some(function(w) { return lower.includes(w); })) { interventions.push(cap(cleaned)); }
+    else if (presWords.some(function(w) { return lower.includes(w); })) { presentation.push(cap(cleaned)); }
+    else { focus.push(cap(cleaned)); }
+  });
+
+  var sections = [];
+  if (presentation.length) sections.push({ title: 'Presentation', items: presentation });
+  if (focus.length) sections.push({ title: 'Session Focus', items: focus });
+  if (interventions.length) sections.push({ title: 'Interventions', items: interventions });
+  if (homework.length) sections.push({ title: 'Homework Assigned', items: homework });
+  if (followUp.length) sections.push({ title: 'Follow-up for Next Session', items: followUp });
+  return sections;
+}
+
+function renderSummary(raw) {
+  var patients = getPatients();
+  var sessions = getSessions();
+  var p = patients.find(function(x) { return x.id === S.currentPatientId; });
+  var sessionCount = (sessions[S.currentPatientId] || []).length + 1;
+
+  document.getElementById('summary-client-label').textContent = (p ? p.name : '') + ' -- Session ' + sessionCount;
+
+  // Show spinner briefly
+  var body = document.getElementById('summary-body');
+  body.innerHTML = '<div class="summary-processing"><div class="spinner"></div><div class="processing-text">Organizing your notes...</div></div>';
+  showScreen('screen-summary');
+
+  setTimeout(function() {
+    var sections = summarizeNotes(raw);
+    S.summaryData = sections;
+
+    var html = '';
+    html += '<div style="margin-bottom:12px">';
+    html += '<div class="ai-badge">&#129504; Auto-summary -- review before saving</div>';
+    html += '</div>';
+
+    if (sections.length === 0) {
+      html += '<div class="summary-card"><div class="summary-section-body"><div style="font-size:14px;color:var(--text-muted)">Could not parse the notes into sections. The raw notes will be saved.</div></div></div>';
+    }
+
+    sections.forEach(function(sec) {
+      var isFlag = sec.title === 'Follow-up for Next Session' || sec.title === 'Homework Assigned';
+      html += '<div class="summary-card">';
+      html += '<div class="summary-section-title">' + esc(sec.title) + '</div>';
+      html += '<div class="summary-section-body">';
+      sec.items.forEach(function(item) {
+        if (isFlag) {
+          html += '<div class="summary-flag-item"><span>&#9873;</span><span>' + esc(item) + '</span></div>';
+        } else {
+          html += '<div class="summary-item"><span class="summary-bullet">&#183;</span><span>' + esc(item) + '</span></div>';
+        }
+      });
+      html += '</div></div>';
+    });
+
+    html += '<button class="action-btn" onclick="saveSummary()">Save to patient record</button>';
+    html += '<div style="height:12px"></div>';
+
+    body.innerHTML = html;
+  }, 1600);
+}
+
+function saveSummary() {
+  var sessions = getSessions();
+  var patients = getPatients();
+  var p = patients.find(function(x) { return x.id === S.currentPatientId; });
+  if (!sessions[S.currentPatientId]) sessions[S.currentPatientId] = [];
+
+  var sessionList = sessions[S.currentPatientId];
+  var sectionData = S.summaryData || [];
+
+  // Extract follow-ups and homework
+  var followUps = [];
+  var homework = '';
+  sectionData.forEach(function(sec) {
+    if (sec.title === 'Follow-up for Next Session') followUps = sec.items;
+    if (sec.title === 'Homework Assigned') homework = sec.items.join('; ');
+  });
+
+  sessionList.push({
+    id: 'session-' + Date.now(),
+    sessionNumber: sessionList.length + 1,
+    date: todayISO(),
+    rawNotes: S.rawSessionNotes,
+    summary: sectionData,
+    followUps: followUps,
+    homework: homework
+  });
+
+  lsSet('sessions', sessions);
+  showToast('Session saved to ' + (p ? p.name : 'client') + '\'s record.');
+  setTimeout(function() { openBrief(S.currentPatientId); }, 700);
+}
+
+// ============================================================
+// SESSION HISTORY
+// ============================================================
+function openHistory(patientId) {
+  S.currentPatientId = patientId;
+  var patients = getPatients();
+  var sessions = getSessions();
+  var p = patients.find(function(x) { return x.id === patientId; });
+  var sessionList = (sessions[patientId] || []).slice().reverse();
+
+  document.getElementById('history-client-name').textContent = p ? p.name : 'History';
+
+  var html = '';
+  if (sessionList.length === 0) {
+    html = '<div style="padding:32px;text-align:center;color:var(--text-muted);font-size:14px">No sessions recorded yet.</div>';
+  } else {
+    sessionList.forEach(function(s, i) {
+      var preview = summaryToText(s.summary);
+      if (preview.length > 80) preview = preview.slice(0, 77) + '...';
+      html += '<div class="history-item" onclick="toggleHistory(\'hd-' + i + '\')">';
+      html += '<div class="history-item-header">';
+      html += '<div class="history-session-num">S' + s.sessionNumber + '</div>';
+      html += '<div class="history-info"><div class="history-date">' + formatDate(s.date) + '</div>';
+      html += '<div class="history-preview">' + esc(preview || 'No summary available') + '</div></div>';
+      html += '<div class="history-expand-icon">&#8250;</div></div>';
+      html += '<div id="hd-' + i + '" class="history-detail">' + formatSummaryHtml(s.summary, s.rawNotes) + '</div>';
+      html += '</div>';
+    });
+  }
+
+  document.getElementById('history-body').innerHTML = html;
+  showScreen('screen-history');
+}
+
+function toggleHistory(id) {
+  var el = document.getElementById(id);
+  if (el) el.classList.toggle('open');
+}
+
+function formatSummaryHtml(summaryArr, raw) {
+  if (!summaryArr || !summaryArr.length) return '<em style="color:var(--text-muted)">Raw notes only: ' + esc((raw || '').slice(0, 200)) + '</em>';
+  var html = '';
+  summaryArr.forEach(function(sec) {
+    html += '<strong style="font-size:12px;text-transform:uppercase;letter-spacing:0.04em;color:var(--teal-dark)">' + esc(sec.title) + '</strong><ul style="margin:6px 0 12px 16px;">';
+    sec.items.forEach(function(item) { html += '<li style="margin-bottom:3px">' + esc(item) + '</li>'; });
+    html += '</ul>';
+  });
+  return html;
+}
+
+// ============================================================
+// PROFILE
+// ============================================================
+function applyProfileToUI() {
+  var prof = getProfile();
+  var initials = (prof.initials || getInitials(prof.name));
+  document.getElementById('home-avatar').textContent = initials;
+  document.getElementById('profile-avatar-big').textContent = initials;
+  document.getElementById('profile-name-display').textContent = prof.name || '';
+  document.getElementById('profile-title-display').textContent = prof.title || '';
+  document.getElementById('pf-name').value = prof.name || '';
+  document.getElementById('pf-title').value = prof.title || '';
+  document.getElementById('pf-license').value = prof.license || '';
+  document.getElementById('pf-practice').value = prof.practice || '';
+  document.getElementById('pf-email').value = prof.email || '';
+  document.getElementById('pf-spec').value = prof.spec || '';
+}
+
+function toggleProfileEdit() {
+  S.profileEditing = !S.profileEditing;
+  var inputs = document.querySelectorAll('.profile-row-input');
+  inputs.forEach(function(inp) { inp.readOnly = !S.profileEditing; if (S.profileEditing) inp.style.background = 'var(--teal-light)'; else inp.style.background = 'transparent'; });
+  document.getElementById('profile-edit-btn').textContent = S.profileEditing ? 'Cancel' : 'Edit';
+  document.getElementById('profile-save-btn').style.display = S.profileEditing ? 'flex' : 'none';
+}
+
+function saveProfile() {
+  var prof = {
+    name: document.getElementById('pf-name').value.trim(),
+    title: document.getElementById('pf-title').value.trim(),
+    license: document.getElementById('pf-license').value.trim(),
+    practice: document.getElementById('pf-practice').value.trim(),
+    email: document.getElementById('pf-email').value.trim(),
+    spec: document.getElementById('pf-spec').value.trim(),
+    initials: getInitials(document.getElementById('pf-name').value.trim())
+  };
+  lsSet('profile', prof);
+  toggleProfileEdit();
+  applyProfileToUI();
+  showToast('Profile saved.');
+}
+
+// ============================================================
+// ADD NEW CLIENT
+// ============================================================
+function addNewClient() {
+  var name = document.getElementById('nc-name').value.trim();
+  if (!name) { showToast('Please enter a client name.'); return; }
+  var dob = document.getElementById('nc-dob').value;
+  var concern = document.getElementById('nc-concern').value.trim();
+  var day = parseInt(document.getElementById('nc-day').value);
+  var time = document.getElementById('nc-time').value;
+
+  var id = 'p-' + Date.now();
+  var initials = getInitials(name);
+
+  // Calculate next session: find next occurrence of selected day
+  var next = nextDayOccurrence(day, time);
+
+  var patients = getPatients();
+  patients.push({ id: id, name: name, initials: initials, dob: dob, presenting: concern, sessionDay: day, sessionTime: time, nextSessionTs: next });
+  lsSet('patients', patients);
+
+  var sessions = getSessions();
+  sessions[id] = [];
+  lsSet('sessions', sessions);
+
+  // Reset form
+  document.getElementById('nc-name').value = '';
+  document.getElementById('nc-dob').value = '';
+  document.getElementById('nc-concern').value = '';
+
+  showToast(name + ' added.');
+  renderHome();
+  showScreen('screen-home');
+}
+
+function nextDayOccurrence(dayOfWeek, timeStr) {
+  var now = new Date();
+  var d = new Date(now);
+  d.setHours(parseInt(timeStr.split(':')[0]), parseInt(timeStr.split(':')[1] || 0), 0, 0);
+  var diff = (dayOfWeek - d.getDay() + 7) % 7;
+  if (diff === 0 && d <= now) diff = 7;
+  d.setDate(d.getDate() + diff);
+  return d.getTime();
+}
+
+// ============================================================
+// HELPERS
+// ============================================================
+function getInitials(name) {
+  if (!name) return '--';
+  var parts = name.replace(/^Dr\.?\s*/i, '').trim().split(/\s+/);
+  if (parts.length >= 2) return (parts[0][0] + parts[parts.length-1][0]).toUpperCase();
+  return name.slice(0, 2).toUpperCase();
+}
+
+function esc(str) {
+  if (!str) return '';
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function cap(str) { return str ? str.charAt(0).toUpperCase() + str.slice(1) : str; }
+
+function todayISO() {
+  var d = new Date();
+  return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate());
+}
+
+function formatDate(iso) {
+  if (!iso) return '';
+  var parts = iso.split('-');
+  var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return months[parseInt(parts[1])-1] + ' ' + parseInt(parts[2]) + ', ' + parts[0];
+}
+
+function formatRelativeDate(iso) {
+  if (!iso) return '';
+  var d = new Date(iso);
+  var now = new Date();
+  var diff = Math.round((now - d) / 86400000);
+  if (diff === 0) return 'today';
+  if (diff === 1) return 'yesterday';
+  if (diff < 7) return diff + ' days ago';
+  if (diff < 30) return Math.round(diff/7) + ' week' + (Math.round(diff/7) !== 1 ? 's' : '') + ' ago';
+  return formatDate(iso);
+}
+
+var toastTimer = null;
+function showToast(msg) {
+  var el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function() { el.classList.remove('show'); }, 2800);
+}
+
+// ============================================================
+// INIT
+// ============================================================
+document.addEventListener('DOMContentLoaded', function() {
+  showLanding();
+});
+</script>
+</body>
+</html>
