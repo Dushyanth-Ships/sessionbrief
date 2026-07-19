@@ -129,7 +129,7 @@ Full requirements with edge behaviors: [`prd/prd-v2.md`](prd/prd-v2.md)
 
 ## Prototype
 
-**[Open live demo](https://dushyanth-ships.github.io/sessionbrief/prototype/index.html)** — runs in the browser, no install needed.
+**[Open live demo](https://notes-app-54dfg.netlify.app/)** — runs in the browser, no install needed.
 
 Demonstrates all three P0 CUJs: creating a client profile, adding session notes with open-thread flagging, and generating a pre-session brief with source traceability.
 
