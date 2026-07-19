@@ -129,7 +129,7 @@ Full requirements with edge behaviors: [`prd/prd-v2.md`](prd/prd-v2.md)
 
 ## Prototype
 
-A working HTML/CSS/JS prototype is in [`prototype/index.html`](prototype/index.html). No build step, no dependencies — open it in a browser to run it.
+**[Open live demo](https://dushyanth-ships.github.io/sessionbrief/prototype/index.html)** — runs in the browser, no install needed.
 
 Demonstrates all three P0 CUJs: creating a client profile, adding session notes with open-thread flagging, and generating a pre-session brief with source traceability.
 
